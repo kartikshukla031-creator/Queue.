@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Status</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>Queue Status</header>
+
+<div class="container">
+  <div class="status-box">
+    <h3 id="queueName"></h3>
+    <h2 id="position"></h2>
+    <p id="waitTime"></p>
+  </div>
+</div>
+
+<script>
+  const queue = localStorage.getItem("selectedQueue");
+  const data = JSON.parse(localStorage.getItem(queue)) || [];
+  const avg = 5;
+
+  document.getElementById("queueName").innerText = "Queue: " + queue;
+  document.getElementById("position").innerText = "Your Position: " + data.length;
+  document.getElementById("waitTime").innerText =
+    "Estimated wait: " + (data.length * avg) + " minutes";
+
+  // Auto refresh every 5 sec
+  setInterval(() => location.reload(), 5000);
+</script>
+
+</body>
+</html>

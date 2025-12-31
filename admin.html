@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Admin</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>Admin Panel</header>
+
+<div class="container">
+  <button onclick="serveNext()">Serve Next</button>
+  <button class="danger" onclick="clearQueue()">Clear Queue</button>
+  <p id="msg"></p>
+</div>
+
+<script>
+function serveNext() {
+  const q = localStorage.getItem("selectedQueue");
+  let data = JSON.parse(localStorage.getItem(q)) || [];
+  data.shift();
+  localStorage.setItem(q, JSON.stringify(data));
+  document.getElementById("msg").innerText = "Next user served";
+}
+
+function clearQueue() {
+  const q = localStorage.getItem("selectedQueue");
+  localStorage.setItem(q, JSON.stringify([]));
+  document.getElementById("msg").innerText = "Queue cleared";
+}
+</script>
+
+</body>
+</html>
